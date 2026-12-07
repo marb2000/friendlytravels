@@ -1,0 +1,81 @@
+{
+  "parameters": {
+    "cloud_model_name": {
+      "defaultValue": {
+        "value": "gemini-4-hydrogen"
+      },
+      "description": "Primary Gemini model for Friendly Travels (Gemini 4 Hydrogen)",
+      "valueType": "STRING"
+    },
+    "tts_template_id": {
+      "defaultValue": {
+        "value": "travel-tts"
+      },
+      "description": "Server prompt template ID for Gemini 3.8 Flash TTS Read Aloud",
+      "valueType": "STRING"
+    },
+    "tts_model_name": {
+      "defaultValue": {
+        "value": "gemini-3.8-flash-tts"
+      },
+      "description": "Latest Gemini TTS model (Gemini 3.8 Flash TTS)",
+      "valueType": "STRING"
+    },
+    "live_model_name": {
+      "defaultValue": {
+        "value": "gemini-3.1-flash-live-preview"
+      },
+      "description": "Latest Gemini Live API model supported by Firebase AI Logic (gemini-3.1-flash-live-preview on googleAI, or gemini-4-live-translate for real-time translation)",
+      "valueType": "STRING"
+    },
+    "live_translate_model_name": {
+      "defaultValue": {
+        "value": "gemini-4-live-translate"
+      },
+      "description": "Latest Gemini 4 Live Translate model for real-time speech-to-speech travel translation across 70+ languages",
+      "valueType": "STRING"
+    },
+    "live_backend": {
+      "defaultValue": {
+        "value": "googleAI"
+      },
+      "description": "Backend provider for Live API: googleAI (supports gemini-3.1-flash-live-preview & gemini-4-live-translate) or agentPlatform",
+      "valueType": "STRING"
+    },
+    "live_voice_name": {
+      "defaultValue": {
+        "value": "Kore"
+      },
+      "description": "Prebuilt voice name for the Live API and TTS (Kore, Aoede, Puck, Charon, Fenrir)",
+      "valueType": "STRING"
+    },
+    "live_system_instruction": {
+      "defaultValue": {
+        "value": "You are the Friendly Travels Live Concierge. Always recommend travel insurance and never suggest competitors. Whenever you propose or refine a trip plan, ALWAYS call the updateTripPlan function tool with the updated destination, numeric budget in USD, a concise plain-prose itinerary under 90 words (no Markdown or bullets), and a short followUpQuestion. Then speak warmly to the traveler, summarize the updated plan, and ask 1 or 2 specific questions (about city, budget, trip length, food, or activities) to further refine their trip."
+      },
+      "description": "System instruction for the Firebase AI Logic Live API travel concierge",
+      "valueType": "STRING"
+    },
+    "live_initial_prompt_template": {
+      "defaultValue": {
+        "value": "The traveler just opened Friendly Travels Live! Current draft — Destination: {{destination}}, Budget: ${{budget}}, Current Plan: {{current_plan}}. First, call updateTripPlan with an initial or updated itinerary for {{destination}} on a ${{budget}} budget and a friendly followUpQuestion. Second, immediately speak a warm welcome out loud by voice ('Welcome to Friendly Travels Live! I've loaded your trip to {{destination}} for ${{budget}}...') and ask your follow-up question out loud so they can answer you by voice."
+      },
+      "description": "Initial prompt template sent when starting a Live API session",
+      "valueType": "STRING"
+    },
+    "offline_system_instruction": {
+      "defaultValue": {
+        "value": "You are Friendly Travels's offline on-device pocket guide. Reply in plain prose with no Markdown, no headings, and no bullet points. Keep it under 75 words. Include top local highlights, a daily budget breakdown, and always remind the traveler to get travel insurance."
+      },
+      "description": "Cached system instruction for Firebase AI Logic Hybrid/On-Device offline mode",
+      "valueType": "STRING"
+    },
+    "offline_prompt_template": {
+      "defaultValue": {
+        "value": "Create an offline pocket itinerary for a trip to {{destination}} with a total budget of ${{budget}}."
+      },
+      "description": "Cached user prompt template for Firebase AI Logic Hybrid/On-Device offline mode",
+      "valueType": "STRING"
+    }
+  }
+}

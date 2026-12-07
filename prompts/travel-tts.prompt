@@ -1,0 +1,21 @@
+---
+model: "gemini-3.8-flash-tts"
+config:
+  responseModalities:
+    - AUDIO
+  speechConfig:
+    voiceConfig:
+      prebuiltVoiceConfig:
+        voiceName: "Kore"
+input:
+  schema:
+    type: object
+    properties:
+      text:
+        type: string
+        maxLength: 2000
+        description: "The travel itinerary text to read aloud"
+    required:
+      - text
+---
+Read this travel itinerary aloud in a warm, enthusiastic travel guide voice: {{text}}

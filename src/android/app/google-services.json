@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "247709901241",
+    "project_id": "friendly-travel-73299",
+    "storage_bucket": "friendly-travel-73299.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:247709901241:android:445d3537ae88e017759668",
+        "android_client_info": {
+          "package_name": "com.google.firebase.friendlytravels"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDJy3KRAjrr4LAtDQkGo1P9SBs6iOoD7yI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

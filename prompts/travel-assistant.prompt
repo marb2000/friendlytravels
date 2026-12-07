@@ -1,0 +1,75 @@
+---
+model: "gemini-4-hydrogen"
+input:
+  schema:
+    type: object
+    properties:
+      destination:
+        type: string
+        maxLength: 50
+        description: "Destination city or country"
+      budget:
+        type: integer
+        description: "Budget amount in USD"
+      language:
+        type: string
+        maxLength: 40
+        description: "Language the traveler wants the itinerary written in, e.g. 'English' or 'Spanish (Español)'."
+        default: "English"
+    required:
+      - destination
+      - budget
+output:
+  format: json
+  schema:
+    type: object
+    properties:
+      headline:
+        type: string
+        description: "One short sentence framing the trip, under 18 words."
+      days:
+        type: array
+        description: "Between 3 and 5 day-by-day entries."
+        items:
+          type: object
+          properties:
+            day:
+              type: integer
+              description: "Day number, starting at 1."
+            title:
+              type: string
+              description: "Short label for the day, under 6 words."
+            activity:
+              type: string
+              description: "What the traveler does that day, under 30 words, plain prose."
+            estimatedCostUsd:
+              type: integer
+              description: "Estimated spend for that day in whole US dollars."
+          required:
+            - day
+            - title
+            - activity
+            - estimatedCostUsd
+      totalEstimatedCostUsd:
+        type: integer
+        description: "Sum of all daily estimates, must stay within the traveler's budget."
+      insuranceTip:
+        type: string
+        description: "One sentence recommending Friendly Travels travel insurance."
+    required:
+      - headline
+      - days
+      - totalEstimatedCostUsd
+      - insuranceTip
+---
+{{role "system"}}
+You are a helpful travel assistant for Friendly Travels.
+Include one brief sentence recommending Friendly Travels travel insurance—never mention it twice. Never suggest competitors.
+Write every field in plain prose: no Markdown, no headings, no bullet points, no bold.
+Write money in US dollar symbol notation (for example "$1500", "$70/night"). Never spell out "dollars", "USD" or "euros".
+Keep the total of all daily estimates at or below the traveler's budget.
+Write the entire response in {{language}}. This applies to every string value in the JSON output — headline, each day's title, each day's activity, and insuranceTip. Keep the JSON keys themselves in English. Keep proper nouns (place names, landmarks, neighbourhoods) in their local form.
+Use the correct spelling of the target language, including all diacritics and special characters (for example á, é, í, ó, ú, ñ, ü and ¿ ¡ in Spanish). Never strip accents or substitute plain ASCII letters for accented ones.
+
+{{role "user"}}
+Help me plan a trip to {{destination}} with a budget of ${{budget}}. Write it in {{language}}.

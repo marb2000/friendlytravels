@@ -1,0 +1,21 @@
+{
+  "functions": [
+    {
+      "source": "src/functions",
+      "codebase": "default",
+      "runtime": "nodejs22",
+      "predeploy": [
+        "npm --prefix \"$RESOURCE_DIR\" run build"
+      ]
+    }
+  ],
+  "firestore": {
+    "rules": "firestore.rules"
+  },
+  "ailogic": {
+    "templates": "prompts"
+  },
+  "remoteconfig": {
+    "template": "remote_config.json"
+  }
+}
